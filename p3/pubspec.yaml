@@ -1,0 +1,6 @@
+name: hotel_booking
+description: Hotel booking app, version 1 (P03 · in-memory domain model and CLI demo).
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
