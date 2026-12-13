@@ -1,0 +1,9 @@
+name: hotel_booking
+description: Hotel booking app after P04 (SOLID refactoring, interfaces, and unit tests).
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  test: ^1.25.6
