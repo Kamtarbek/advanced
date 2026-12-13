@@ -7,6 +7,10 @@ PDP Level 6 (`70727U`) practice repository in **Dart**.
 - [`p3/`](./p3) — **P03:** Hotel booking domain and UML workshop (v1 in-memory Dart app, `docs/requirements.md`, `docs/design-notes.md`, `docs/diagrams.drawio`)
 - [`p4/`](./p4) — **P04:** Refactor a reservation design (SOLID SRP/DIP/OCP/ISP/LSP, interfaces, R6, 8 unit tests, and `Classes - after` UML page)
 - [`p5/`](./p5) — **P05:** Hotel domain and context boundaries (`docs/quality-scenarios.md`, `docs/contexts.md`, `Context map` page in `docs/diagrams.drawio`; P04 Dart code unchanged)
+- [`p6/`](./p6) — **P06:** Modular-monolith architecture review (4 Dart modules under `lib/`, 3 architecture border tests + 8 behavior tests, `docs/adr-001-modular-monolith.md`, `Modules` UML page)
+- [`p7/`](./p7) — **P07:** Capacity and API design studio (`docs/capacity.md`, `docs/openapi.yaml`, `docker-compose.yml` + `db/init.sql`, `shelf` HTTP API + PostgreSQL stores, 15 tests, and `docs/api-check.md`)
+- [`p8/`](./p8) — **P08:** Cache and scale experiment (`redis:8` cache-aside with version invalidation, `GET /stats`, `tool/measure.dart`, `docs/cache-experiment.md`, `docs/adr-002-cache-availability.md`, 17 tests)
+- [`p9/`](./p9) — **P09:** Protect the last seat (`btree_gist` exclusion constraint `reservations_no_overlap`, `reservation_ids` sequence, `OverlapRejected` -> `409`, `tool/race_http.dart`, `docs/interleaving.md`, `docs/adr-003-booking-concurrency.md`, 19 tests)
 
 ## Running
 
@@ -19,4 +23,16 @@ cd p4 && dart test && dart run bin/main.dart
 
 # P05 (verify unchanged P04 code + 8 tests)
 cd p5 && dart test && dart run bin/main.dart
+
+# P06 (11 tests = 8 behavior + 3 architecture border checks)
+cd p6 && dart test && dart run bin/main.dart
+
+# P07 (15 tests + PostgreSQL HTTP API on :5080)
+cd p7 && dart test && dart run bin/main.dart --demo
+
+# P08 (17 tests + PostgreSQL & Redis HTTP API on :5080)
+cd p8 && dart test && dart run bin/main.dart --demo
+
+# P09 (19 tests + DB exclusion constraint preventing double booking)
+cd p9 && dart test && dart run bin/main.dart --race
 ```
