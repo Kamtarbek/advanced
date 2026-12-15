@@ -11,6 +11,7 @@ PDP Level 6 (`70727U`) practice repository in **Dart**.
 - [`p7/`](./p7) — **P07:** Capacity and API design studio (`docs/capacity.md`, `docs/openapi.yaml`, `docker-compose.yml` + `db/init.sql`, `shelf` HTTP API + PostgreSQL stores, 15 tests, and `docs/api-check.md`)
 - [`p8/`](./p8) — **P08:** Cache and scale experiment (`redis:8` cache-aside with version invalidation, `GET /stats`, `tool/measure.dart`, `docs/cache-experiment.md`, `docs/adr-002-cache-availability.md`, 17 tests)
 - [`p9/`](./p9) — **P09:** Protect the last seat (`btree_gist` exclusion constraint `reservations_no_overlap`, `reservation_ids` sequence, `OverlapRejected` -> `409`, `tool/race_http.dart`, `docs/interleaving.md`, `docs/adr-003-booking-concurrency.md`, 19 tests)
+- [`p10/`](./p10) — **P10:** Bounded async processing (`QueuedNotificationSender`, `capacity=10`, `workers=1`, backpressure counters on `GET /stats`, `SIGINT` drain, `tool/burst.dart`, `docs/queue-trace.md`, `docs/adr-004-notification-concurrency.md`, 22 tests)
 
 ## Running
 
@@ -35,4 +36,7 @@ cd p8 && dart test && dart run bin/main.dart --demo
 
 # P09 (19 tests + DB exclusion constraint preventing double booking)
 cd p9 && dart test && dart run bin/main.dart --race
+
+# P10 (22 tests + bounded notification queue with graceful shutdown drain)
+cd p10 && dart test
 ```
