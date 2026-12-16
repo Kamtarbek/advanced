@@ -12,6 +12,7 @@ PDP Level 6 (`70727U`) practice repository in **Dart**.
 - [`p8/`](./p8) — **P08:** Cache and scale experiment (`redis:8` cache-aside with version invalidation, `GET /stats`, `tool/measure.dart`, `docs/cache-experiment.md`, `docs/adr-002-cache-availability.md`, 17 tests)
 - [`p9/`](./p9) — **P09:** Protect the last seat (`btree_gist` exclusion constraint `reservations_no_overlap`, `reservation_ids` sequence, `OverlapRejected` -> `409`, `tool/race_http.dart`, `docs/interleaving.md`, `docs/adr-003-booking-concurrency.md`, 19 tests)
 - [`p10/`](./p10) — **P10:** Bounded async processing (`QueuedNotificationSender`, `capacity=10`, `workers=1`, backpressure counters on `GET /stats`, `SIGINT` drain, `tool/burst.dart`, `docs/queue-trace.md`, `docs/adr-004-notification-concurrency.md`, 22 tests)
+- [`p11/`](./p11) — **P11:** Request failure and safe retry (`idempotency_keys` + `Idempotency-Key` + MD5 request hash -> `201`/`422`, single DB transaction `runTx` with `SAVEPOINT`, `lib/api_retry.dart` exponential backoff + full jitter + deadline, `docs/l06-1-notes.md`, `docs/adr-005-idempotent-booking.md`, 26 tests)
 
 ## Running
 
@@ -39,4 +40,7 @@ cd p9 && dart test && dart run bin/main.dart --race
 
 # P10 (22 tests + bounded notification queue with graceful shutdown drain)
 cd p10 && dart test
+
+# P11 (26 tests + idempotency key & bounded retry with full jitter/deadline)
+cd p11 && dart test
 ```
