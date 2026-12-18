@@ -1,0 +1,5 @@
+# L06.1 notes
+
+- **What a timeout tells you — and does not tell you:** A timeout means your client stopped waiting, nothing more; over an asynchronous network it cannot distinguish a dropped request, a server crash before commit, and a committed booking whose reply was lost in transit.
+- **Why the idempotency key lives in the same transaction as the booking:** Claiming `(key, request_hash)` on `idempotency_keys` and inserting the reservation in one PostgreSQL transaction (`pool.runTx`) guarantees they succeed or roll back together, so a crash or a `409` refusal never leaves a stale key blocking future tries.
+- **The cost and how a client defeats it:** It costs a persistent table, its primary-key index, `24`-hour key retention, and client discipline to generate one key per `Book` tap; a client defeats it either by generating a new key on every retry (booking twice or hitting `409` on its own room) or by reusing an old key on a different request body (which `request_hash` refuses with `422 IdempotencyKeyReused`).

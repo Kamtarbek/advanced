@@ -13,6 +13,7 @@ PDP Level 6 (`70727U`) practice repository in **Dart**.
 - [`p9/`](./p9) — **P09:** Protect the last seat (`btree_gist` exclusion constraint `reservations_no_overlap`, `reservation_ids` sequence, `OverlapRejected` -> `409`, `tool/race_http.dart`, `docs/interleaving.md`, `docs/adr-003-booking-concurrency.md`, 19 tests)
 - [`p10/`](./p10) — **P10:** Bounded async processing (`QueuedNotificationSender`, `capacity=10`, `workers=1`, backpressure counters on `GET /stats`, `SIGINT` drain, `tool/burst.dart`, `docs/queue-trace.md`, `docs/adr-004-notification-concurrency.md`, 22 tests)
 - [`p11/`](./p11) — **P11:** Request failure and safe retry (`idempotency_keys` + `Idempotency-Key` + MD5 request hash -> `201`/`422`, single DB transaction `runTx` with `SAVEPOINT`, `lib/api_retry.dart` exponential backoff + full jitter + deadline, `docs/l06-1-notes.md`, `docs/adr-005-idempotent-booking.md`, 26 tests)
+- [`p12/`](./p12) — **P12:** Read replica and read-your-writes (streaming `postgres:18` replica on `:5433`, `db/pg_hba.conf`, `GET /reservations/{id}`, `Hotel-Read-From`, `ReadYourWrites` 5s `hotel-wrote-at` cookie, primary fallback, `docs/replica-lag.md`, `docs/l06-2-notes.md`, `docs/adr-006-read-replica.md`, `OpenAPI 1.4.0`, 30 tests)
 
 ## Running
 
@@ -43,4 +44,7 @@ cd p10 && dart test
 
 # P11 (26 tests + idempotency key & bounded retry with full jitter/deadline)
 cd p11 && dart test
+
+# P12 (30 tests + streaming read replica & 5s read-your-writes cookie routing)
+cd p12 && dart test
 ```
